@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nama Kamu – Portofolio</title>
+<meta name="description" content="Portofolio Nama Kamu: proyek, keahlian, dan kontak.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #eef2f6;
+    --ink: #14213d;
+    --muted: #51607a;
+    --line: #c9d3e0;
+    --accent: #2b59ff;
+    --accent-ink: #ffffff;
+    --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body: "Source Serif 4", Georgia, serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1626;
+      --ink: #e8eef9;
+      --muted: #9aa8c2;
+      --line: #26324a;
+      --accent: #6f93ff;
+      --accent-ink: #0f1626;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .wrap { max-width: 62rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  header.top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 0; font-family: var(--display); font-weight: 600;
+  }
+  header.top nav { display: flex; gap: 1.5rem; }
+  header.top a { text-decoration: none; }
+  header.top a:hover { text-decoration: underline; text-underline-offset: 6px; }
+
+  .hero { padding: 5rem 0 6rem; }
+  .hero h1 {
+    font-family: var(--display); font-weight: 800;
+    font-size: clamp(3rem, 12vw, 8.5rem);
+    line-height: .92; letter-spacing: -.04em;
+  }
+  .hero p { max-width: 36rem; margin-top: 2rem; color: var(--muted); font-size: 1.3rem; }
+  .btn {
+    display: inline-block; margin-top: 2rem; padding: .85rem 1.5rem;
+    background: var(--accent); color: var(--accent-ink);
+    font-family: var(--display); font-weight: 600; text-decoration: none;
+    border-radius: 999px;
+  }
+  .btn:hover { filter: brightness(1.1); }
+
+  section { padding: 4rem 0; border-top: 1px solid var(--line); }
+  h2 { font-family: var(--display); font-size: 2rem; letter-spacing: -.02em; margin-bottom: 2rem; }
+
+  .project {
+    display: grid; grid-template-columns: 1fr auto; gap: .5rem 2rem;
+    padding: 1.5rem 0; border-bottom: 1px solid var(--line);
+  }
+  .project:first-of-type { padding-top: 0; }
+  .project h3 { font-family: var(--display); font-size: 1.5rem; }
+  .project h3 a { text-decoration: none; }
+  .project h3 a:hover { color: var(--accent); }
+  .project p { color: var(--muted); max-width: 40rem; }
+  .project .stack { font-family: var(--display); font-size: .95rem; color: var(--muted); align-self: start; text-align: right; }
+
+  .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; }
+  .skills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; align-content: start; }
+  .skills li {
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: .25rem 1rem; font-family: var(--display); font-size: .95rem;
+  }
+
+  .contact a { font-family: var(--display); font-size: clamp(1.5rem, 5vw, 2.5rem); font-weight: 600; word-break: break-all; }
+  .links { display: flex; gap: 1.5rem; margin-top: 1.5rem; font-family: var(--display); }
+  footer { padding: 3rem 0; color: var(--muted); font-size: .95rem; }
+
+  @media (max-width: 40rem) {
+    .about { grid-template-columns: 1fr; }
+    .project { grid-template-columns: 1fr; }
+    .project .stack { text-align: left; }
+    header.top nav { gap: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span>Nama Kamu</span>
+    <nav aria-label="Navigasi utama">
+      <a href="#proyek">Proyek</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Nama<br>Kamu.</h1>
+      <p>Web developer di Jawa Timur. Saya membuat situs yang cepat, rapi, dan mudah dipakai. Ganti teks ini dengan perkenalan singkat tentang dirimu.</p>
+      <a class="btn" href="#kontak">Hubungi saya</a>
+    </div>
+
+    <section id="proyek">
+      <h2>Proyek</h2>
+      <div id="daftar-proyek"></div>
+    </section>
+
+    <section id="tentang">
+      <h2>Tentang saya</h2>
+      <div class="about">
+        <p>Tulis dua atau tiga kalimat tentang latar belakangmu: pendidikan, pengalaman, dan jenis pekerjaan yang ingin kamu ambil. Gunakan bahasa yang sederhana dan jujur.</p>
+        <ul class="skills" id="daftar-skill"></ul>
+      </div>
+    </section>
+
+    <section id="kontak" class="contact">
+      <h2>Kontak</h2>
+      <a href="mailto:emailkamu@example.com">emailkamu@example.com</a>
+      <div class="links">
+        <a href="https://github.com/usernamekamu">GitHub</a>
+        <a href="https://linkedin.com/in/usernamekamu">LinkedIn</a>
+        <a href="https://instagram.com/usernamekamu">Instagram</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="tahun"></span> Nama Kamu</footer>
+</div>
+
+<script>
+  // === EDIT DATA DI SINI ===
+  var proyek = [
+    { judul: "Toko Online UMKM", deskripsi: "Katalog produk dan keranjang belanja untuk usaha lokal.", stack: "HTML, CSS, JavaScript", link: "https://example.com" },
+    { judul: "Aplikasi Catatan Harian", deskripsi: "Aplikasi catatan sederhana dengan penyimpanan di browser.", stack: "React", link: "https://example.com" },
+    { judul: "Landing Page Event Kampus", deskripsi: "Halaman pendaftaran acara dengan desain responsif.", stack: "Tailwind CSS", link: "https://example.com" }
+  ];
+  var skill = ["HTML", "CSS", "JavaScript", "React", "Git & GitHub", "Figma"];
+  // ==========================
+
+  function el(tag, text, cls) {
+    var e = document.createElement(tag);
+    if (text) e.textContent = text;
+    if (cls) e.className = cls;
+    return e;
+  }
+
+  var daftar = document.getElementById("daftar-proyek");
+  proyek.forEach(function (p) {
+    var row = el("article", null, "project");
+    var h = el("h3");
+    var a = el("a", p.judul);
+    a.href = p.link; a.target = "_blank"; a.rel = "noopener";
+    h.appendChild(a);
+    row.appendChild(h);
+    row.appendChild(el("span", p.stack, "stack"));
+    row.appendChild(el("p", p.deskripsi));
+    daftar.appendChild(row);
+  });
+
+  var ul = document.getElementById("daftar-skill");
+  skill.forEach(function (s) { ul.appendChild(el("li", s)); });
+
+  document.getElementById("tahun").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
